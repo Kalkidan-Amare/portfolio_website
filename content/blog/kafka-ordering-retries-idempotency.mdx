@@ -1,0 +1,79 @@
+---
+title: "Kafka in Practice: Ordering, Retries, and Idempotency"
+description: "The three things that actually bite you when you put Kafka in front of a real workload — and the patterns that make them boring."
+date: "2025-06-18"
+category: "Distributed Systems"
+tags: ["Kafka", "Distributed Systems", "Reliability", "Backend"]
+---
+
+Kafka is easy to demo and hard to operate. The demo is a producer, a topic, and a
+consumer printing messages. Production is everything that happens when the network,
+the broker, or your own service misbehaves. Three problems show up every time:
+**ordering**, **retries**, and **idempotency**. Get them right and Kafka becomes the
+most boring, dependable part of your system. Get them wrong and you get duplicate
+charges at 3am.
+
+## Ordering is per-partition, not per-topic
+
+The single most common misconception: Kafka does not order a *topic*. It orders a
+*partition*. If message order matters for a given entity — say, all events for one
+account — those events must land on the same partition. That means choosing a
+partition key deliberately:
+
+```go
+// Same key -> same partition -> ordered for that account.
+msg := &kafka.Message{
+    Key:   []byte(event.AccountID),
+    Value: payload,
+}
+```
+
+If you let Kafka round-robin without a key, you get throughput and lose per-entity
+ordering. That is a fine trade for some workloads and a disaster for others. Decide
+on purpose.
+
+## Retries will duplicate — plan for it
+
+At-least-once delivery is the sane default, and at-least-once means **duplicates are
+not an edge case, they are guaranteed** eventually. A consumer processes a message,
+crashes before committing its offset, restarts, and reprocesses. That is working as
+designed.
+
+The mistake is trying to make delivery exactly-once at the transport layer. Don't.
+Make your *consumer* idempotent instead.
+
+## Idempotency is the actual fix
+
+An idempotent consumer produces the same result whether it sees a message once or
+five times. The cheapest implementation is a dedup key checked before doing the work:
+
+```go
+func (w *Worker) Handle(ctx context.Context, evt Event) error {
+    // SetNX returns false if the key already exists.
+    fresh, err := w.redis.SetNX(ctx, "seen:"+evt.ID, 1, 24*time.Hour).Result()
+    if err != nil {
+        return err
+    }
+    if !fresh {
+        return nil // already processed — ack and move on
+    }
+    return w.process(ctx, evt)
+}
+```
+
+Two details people miss:
+
+- **Release the key on failure.** If `process` fails, delete the key so the retry can
+  re-run. Otherwise a transient error becomes a permanently skipped message.
+- **Pick a TTL longer than your worst-case retry window.** Too short and a slow retry
+  slips through as a duplicate.
+
+## A checklist before you ship
+
+1. Is the partition key correct for the ordering you actually need?
+2. Does every consumer tolerate seeing a message twice?
+3. Do you release dedup state on failure?
+4. Are consumer lag and dead-letter volume on a dashboard?
+
+None of this is exotic. It is just the difference between Kafka being infrastructure
+you trust and Kafka being a pager that goes off. Boring is the goal.

@@ -1,0 +1,68 @@
+---
+title: "Caching Without the Bugs: A Redis Playbook"
+description: "Caching is easy to add and easy to get subtly wrong. A practical set of rules for keeping Redis fast and correct."
+date: "2025-05-02"
+category: "Performance"
+tags: ["Redis", "Caching", "Performance", "Backend"]
+---
+
+There are only two hard things in computer science, the joke goes, and one of them is
+cache invalidation. The joke is funny because it is true. Adding a cache is a one-line
+change; keeping it correct is a design problem. Here is the playbook I actually use.
+
+## Cache-aside is the sane default
+
+Read from cache, fall back to the database on a miss, and populate the cache on the
+way back:
+
+```python
+def get_user(user_id: str) -> User:
+    cached = redis.get(f"user:{user_id}")
+    if cached is not None:
+        return User.parse_raw(cached)
+
+    user = db.fetch_user(user_id)              # miss -> source of truth
+    redis.set(f"user:{user_id}", user.json(), ex=300)
+    return user
+```
+
+The application owns the cache; the database never knows it exists. This keeps the
+model simple and the failure mode graceful — if Redis is down, you serve from the
+database, slower but correct.
+
+## Always set a TTL
+
+A cache entry with no expiry is a bug waiting to happen. TTLs are your safety net: even
+if invalidation logic has a hole, stale data heals itself within the window. Pick the
+TTL from how stale the data is *allowed* to be, not from a round number.
+
+## Invalidate on write, don't try to update
+
+When the underlying data changes, **delete the key** rather than trying to write the new
+value into the cache. Deletion is idempotent and race-free; a write-through update
+invites a lost-update race between two concurrent writers.
+
+```python
+def update_user(user_id: str, changes: dict) -> None:
+    db.update_user(user_id, changes)
+    redis.delete(f"user:{user_id}")   # next read repopulates
+```
+
+## Watch for the stampede
+
+When a hot key expires, every request misses at once and slams the database — a cache
+stampede. Two defenses:
+
+- **Jittered TTLs** so keys don't all expire on the same tick.
+- **A short lock** (`SET key value NX EX`) so only one request rebuilds the entry while
+  others briefly wait or serve slightly stale data.
+
+## Measure the hit rate
+
+A cache you don't measure is a cache you don't understand. Track hit rate and the
+latency of both hit and miss paths. A "cache" running at a 3% hit rate is just latency
+and complexity with extra steps — the numbers tell you whether it earns its place.
+
+The theme across all of this: make the cache's correctness a property of the design,
+not something you hope holds. Delete on write, always expire, and let the source of
+truth stay the source of truth.

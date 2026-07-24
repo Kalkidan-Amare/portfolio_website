@@ -1,0 +1,65 @@
+---
+title: "Designing Microservice Boundaries That Don't Leak"
+description: "Most microservice pain isn't about the tech — it's about drawing the boundaries in the wrong place. Here's how I decide where the lines go."
+date: "2025-03-20"
+category: "Architecture"
+tags: ["Microservices", "Architecture", "System Design", "Backend"]
+---
+
+Microservices don't fail because of Kubernetes or gRPC. They fail because someone drew
+the boundaries in the wrong place, and now a single feature change touches four
+services and two teams. The technology is the easy part. The boundaries are the
+architecture.
+
+## Boundaries follow ownership of data, not verbs
+
+A common anti-pattern is splitting services by verb: a "create" service, a "validate"
+service, a "notify" service. Now every workflow is a distributed transaction and no
+service owns anything end-to-end.
+
+Draw boundaries around **data ownership** instead. Each service owns a slice of the
+domain and is the single source of truth for it. Other services ask it questions; they
+don't reach into its database.
+
+## The database-per-service rule is not optional
+
+The fastest way to turn microservices into a distributed monolith is a shared database.
+The moment two services read the same tables, they're coupled at the schema level — you
+can't change one without risking the other, and you've lost the entire benefit of the
+split.
+
+> If two services share a database, you don't have two services. You have one service
+> with a confusing deployment story.
+
+## Prefer events over synchronous calls at the seams
+
+Synchronous call chains across services multiply failure. If A calls B calls C
+synchronously, A's latency is the sum and A's availability is the product. That math
+gets bad fast.
+
+Where you can, communicate across boundaries with events:
+
+```text
+Order service        →  emits  OrderPlaced
+Inventory service    →  reacts, reserves stock
+Notification service →  reacts, sends receipt
+```
+
+The order service doesn't know or care who listens. Add a consumer without touching the
+producer. That is the decoupling you were promised.
+
+## A test for a good boundary
+
+Ask: **can this service be understood, deployed, and reasoned about on its own?** If
+explaining what it does requires explaining three other services, the boundary is
+wrong. Good boundaries make each service boring in isolation.
+
+## Start with a modular monolith
+
+The honest advice: most systems should start as a well-structured monolith with clear
+internal modules. Extract a service only when a specific part has a real, independent
+reason to scale or deploy separately. Premature microservices buy you distributed-systems
+problems before you've earned distributed-systems benefits.
+
+The goal was never "many services." The goal was independent, understandable pieces.
+Sometimes that's five services. Often, early on, it's one.
