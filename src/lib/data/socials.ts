@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import type { SocialLink } from "@/types";
 import { site } from "./site";
 
@@ -20,6 +20,12 @@ export const socials: SocialLink[] = [
     href: `mailto:${site.email}`,
     handle: site.email,
     icon: Mail,
+  },
+  {
+    label: "Phone",
+    href: `tel:${site.phone.replace(/\s+/g, "")}`,
+    handle: site.phone,
+    icon: Phone,
   },
   {
     label: "Location",
