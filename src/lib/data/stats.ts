@@ -9,12 +9,6 @@ export const stats: Stat[] = [
     sublabel: "Competitive programming & interview prep",
   },
   {
-    value: 600,
-    suffix: "K+",
-    label: "Users impacted",
-    sublabel: "Systems shipped to real production traffic",
-  },
-  {
     value: 8,
     suffix: "+",
     label: "Production systems",
