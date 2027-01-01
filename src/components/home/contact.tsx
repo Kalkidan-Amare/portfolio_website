@@ -30,9 +30,9 @@ export function Contact() {
                 href={s.href}
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.03]"
+                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-overlay/[0.03]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-surface-raised text-muted-foreground transition-colors group-hover:text-primary">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-overlay/[0.08] bg-surface-raised text-muted-foreground transition-colors group-hover:text-primary">
                   <s.icon className="size-[18px]" />
                 </span>
                 <span className="flex flex-col">
@@ -45,7 +45,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-white/[0.08] bg-surface/50 p-6 md:p-8">
+          <div className="rounded-2xl border border-overlay/[0.08] bg-surface/50 p-6 md:p-8">
             <ContactForm />
             <p className="mt-4 text-xs text-muted-foreground">
               Prefer email? Reach me directly at{" "}

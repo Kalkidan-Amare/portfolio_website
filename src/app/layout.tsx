@@ -56,7 +56,7 @@ export default function RootLayout({
             toastOptions={{
               classNames: {
                 toast:
-                  "!bg-surface-raised !border-white/[0.08] !text-foreground",
+                  "!bg-surface-raised !border-overlay/[0.08] !text-foreground",
               },
             }}
           />

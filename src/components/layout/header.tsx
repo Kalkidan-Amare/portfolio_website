@@ -28,11 +28,11 @@ export function Header() {
         className={cn(
           "mx-auto flex h-16 max-w-content items-center justify-between px-6 transition-all duration-300",
           scrolled &&
-            "mt-3 h-14 max-w-4xl rounded-full border border-white/[0.06] bg-background/70 px-4 backdrop-blur-xl"
+            "mt-3 h-14 max-w-4xl rounded-full border border-overlay/[0.06] bg-background/70 px-4 backdrop-blur-xl"
         )}
       >
         <Link
-          href="#top"
+          href="/"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight"
           aria-label={`${site.name} — home`}
         >
@@ -66,7 +66,7 @@ export function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-white/[0.05] hover:text-foreground md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-overlay/[0.05] hover:text-foreground md:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -80,7 +80,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-4 mt-2 rounded-2xl border border-white/[0.06] bg-background/90 p-3 backdrop-blur-xl md:hidden"
+            className="mx-4 mt-2 rounded-2xl border border-overlay/[0.06] bg-background/90 p-3 backdrop-blur-xl md:hidden"
             aria-label="Mobile"
           >
             <ul className="flex flex-col">
@@ -89,7 +89,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-foreground"
+                    className="block rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-overlay/[0.04] hover:text-foreground"
                   >
                     {item.label}
                   </Link>

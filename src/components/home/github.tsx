@@ -37,7 +37,7 @@ export async function GithubStrip() {
       </div>
 
       {!data.fallback && (
-        <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.04]">
+        <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-overlay/[0.06] bg-overlay/[0.04]">
           <Stat value={data.publicRepos} label="Public repositories" />
           <Stat value={data.totalStars} label="Total stars" />
           <Stat value={data.followers} label="Followers" />
@@ -51,7 +51,7 @@ export async function GithubStrip() {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-surface/50 p-5 transition-colors hover:border-white/[0.12]"
+              className="group flex h-full flex-col rounded-2xl border border-overlay/[0.06] bg-surface/50 p-5 transition-colors hover:border-overlay/[0.12]"
             >
               <div className="flex items-center gap-2">
                 <GithubIcon className="size-4 text-muted-foreground" />

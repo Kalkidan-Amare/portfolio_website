@@ -45,11 +45,11 @@ export function Hero() {
           {/* Availability line */}
           <motion.div
             variants={item}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-overlay/[0.08] bg-overlay/[0.02] px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-emerald-400" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-success" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             </span>
             Available for engineering roles & research
             <span className="hidden text-muted-foreground/60 sm:inline">
@@ -123,7 +123,7 @@ export function Hero() {
               {availabilityFor.map((a) => (
                 <span
                   key={a}
-                  className="rounded-full border border-white/[0.07] bg-white/[0.02] px-3 py-1 text-xs text-muted-foreground"
+                  className="rounded-full border border-overlay/[0.07] bg-overlay/[0.02] px-3 py-1 text-xs text-muted-foreground"
                 >
                   {a}
                 </span>

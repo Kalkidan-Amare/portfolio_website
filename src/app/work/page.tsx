@@ -54,7 +54,7 @@ export default function WorkPage() {
           <StaggerItem key={project.slug}>
             <Link
               href={`/work/${project.slug}`}
-              className="group flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-surface/50 p-6 transition-all duration-300 hover:border-white/[0.14] hover:bg-surface-raised/60 sm:flex-row sm:items-center sm:justify-between"
+              className="group flex flex-col gap-4 rounded-2xl border border-overlay/[0.07] bg-surface/50 p-6 transition-all duration-300 hover:border-overlay/[0.14] hover:bg-surface-raised/60 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="max-w-2xl">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

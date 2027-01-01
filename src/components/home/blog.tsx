@@ -32,7 +32,7 @@ export function Blog() {
           <StaggerItem key={post.slug}>
             <Link
               href={`/blog/${post.slug}`}
-              className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-surface/50 p-5 transition-colors hover:border-white/[0.12]"
+              className="group flex h-full flex-col rounded-2xl border border-overlay/[0.06] bg-surface/50 p-5 transition-colors hover:border-overlay/[0.12]"
             >
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
                 <Badge>{post.category}</Badge>

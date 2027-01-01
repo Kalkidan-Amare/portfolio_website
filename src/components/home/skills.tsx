@@ -28,9 +28,9 @@ export function Skills() {
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group) => (
             <StaggerItem key={group.category}>
-              <div className="h-full rounded-2xl border border-white/[0.06] bg-surface/50 p-5 transition-colors hover:border-white/[0.12]">
+              <div className="h-full rounded-2xl border border-overlay/[0.06] bg-surface/50 p-5 transition-colors hover:border-overlay/[0.12]">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-surface-raised text-primary">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-overlay/[0.08] bg-surface-raised text-primary">
                     <group.icon className="size-[18px]" />
                   </span>
                   <h4 className="text-sm font-semibold">{group.category}</h4>
@@ -42,7 +42,7 @@ export function Skills() {
                   {group.skills.map((s) => (
                     <span
                       key={s}
-                      className="rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 text-[0.72rem] text-muted-foreground"
+                      className="rounded-md border border-overlay/[0.06] bg-overlay/[0.02] px-2 py-0.5 text-[0.72rem] text-muted-foreground"
                     >
                       {s}
                     </span>
@@ -74,11 +74,11 @@ function CapabilityGrid() {
               "group rounded-2xl border p-5 text-left transition-all duration-300",
               isOpen
                 ? "border-primary/30 bg-primary/[0.05]"
-                : "border-white/[0.06] bg-surface/50 hover:border-white/[0.12] hover:bg-surface-raised/60"
+                : "border-overlay/[0.06] bg-surface/50 hover:border-overlay/[0.12] hover:bg-surface-raised/60"
             )}
           >
             <div className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-surface-raised text-primary">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-overlay/[0.08] bg-surface-raised text-primary">
                 <cap.icon className="size-5" />
               </span>
               <div className="min-w-0">

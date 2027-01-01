@@ -23,7 +23,7 @@ export function Experience() {
         {/* Vertical spine */}
         <span
           aria-hidden
-          className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-primary/40 via-white/[0.08] to-transparent md:left-[calc(9rem+7px)]"
+          className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-primary/40 via-overlay/[0.08] to-transparent md:left-[calc(9rem+7px)]"
         />
 
         {experiences.map((exp, i) => {
@@ -50,8 +50,8 @@ export function Experience() {
                     onClick={() => setOpen(isOpen ? -1 : i)}
                     aria-expanded={isOpen}
                     className={cn(
-                      "group w-full rounded-2xl border border-white/[0.06] bg-surface/60 p-5 text-left transition-all duration-300 hover:border-white/[0.12] hover:bg-surface-raised/70",
-                      isOpen && "border-white/[0.12] bg-surface-raised/70"
+                      "group w-full rounded-2xl border border-overlay/[0.06] bg-surface/60 p-5 text-left transition-all duration-300 hover:border-overlay/[0.12] hover:bg-surface-raised/70",
+                      isOpen && "border-overlay/[0.12] bg-surface-raised/70"
                     )}
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -88,7 +88,7 @@ export function Experience() {
                           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                          <ul className="mt-4 space-y-2 border-t border-overlay/[0.06] pt-4">
                             {exp.highlights.map((h) => (
                               <li
                                 key={h}

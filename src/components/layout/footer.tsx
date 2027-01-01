@@ -7,10 +7,10 @@ const builtWith = ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"];
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.06]">
+    <footer className="relative border-t border-overlay/[0.06]">
       <div className="mx-auto grid max-w-content gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
-          <Link href="#top" className="flex items-center gap-2.5 text-sm font-semibold">
+          <Link href="/" className="flex items-center gap-2.5 text-sm font-semibold">
             <Logo />
             {site.name}
           </Link>
@@ -59,7 +59,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-3 border-t border-white/[0.06] px-6 py-6 text-xs text-muted-foreground sm:flex-row">
+      <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-3 border-t border-overlay/[0.06] px-6 py-6 text-xs text-muted-foreground sm:flex-row">
         <p>
           © {new Date().getFullYear()} {site.name}. All rights reserved.
         </p>

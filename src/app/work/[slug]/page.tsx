@@ -215,7 +215,7 @@ export default async function CaseStudyPage({
       </div>
 
       {/* Footer nav */}
-      <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.06] pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-16 flex flex-col gap-4 border-t border-overlay/[0.06] pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Button asChild variant="ghost" size="sm">
           <Link href="/work">
             <ArrowLeft className="size-4" /> All case studies

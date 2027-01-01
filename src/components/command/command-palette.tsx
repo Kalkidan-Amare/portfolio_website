@@ -66,16 +66,16 @@ export function CommandPalette({
       open={open}
       onOpenChange={setOpen}
       label="Command palette"
-      className="fixed left-1/2 top-[20%] z-[80] w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-white/[0.1] bg-surface/95 shadow-2xl backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+      className="fixed left-1/2 top-[20%] z-[80] w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-overlay/[0.1] bg-surface/95 shadow-2xl backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
       overlayClassName="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0"
     >
-      <div className="flex items-center gap-3 border-b border-white/[0.06] px-4">
+      <div className="flex items-center gap-3 border-b border-overlay/[0.06] px-4">
         <Search className="size-4 shrink-0 text-muted-foreground" />
         <Command.Input
           placeholder="Search or jump to…"
           className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         />
-        <kbd className="hidden rounded border border-white/[0.1] px-1.5 py-0.5 font-mono text-[0.65rem] text-muted-foreground sm:inline">
+        <kbd className="hidden rounded border border-overlay/[0.1] px-1.5 py-0.5 font-mono text-[0.65rem] text-muted-foreground sm:inline">
           ESC
         </kbd>
       </div>
@@ -180,7 +180,7 @@ function Row({
     <Command.Item
       value={label}
       onSelect={onSelect}
-      className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-sm text-muted-foreground aria-selected:bg-white/[0.06] aria-selected:text-foreground"
+      className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-sm text-muted-foreground aria-selected:bg-overlay/[0.06] aria-selected:text-foreground"
     >
       <Icon className="size-4 shrink-0" />
       {label}

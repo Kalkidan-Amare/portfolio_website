@@ -15,8 +15,8 @@ export function Awards() {
       <Stagger className="grid gap-4 md:grid-cols-2">
         {awards.map((award) => (
           <StaggerItem key={award.title}>
-            <div className="flex gap-4 rounded-2xl border border-white/[0.06] bg-surface/50 p-5 transition-colors hover:border-white/[0.12]">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-surface-raised text-primary">
+            <div className="flex gap-4 rounded-2xl border border-overlay/[0.06] bg-surface/50 p-5 transition-colors hover:border-overlay/[0.12]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-overlay/[0.08] bg-surface-raised text-primary">
                 <AwardIcon className="size-5" />
               </span>
               <div>

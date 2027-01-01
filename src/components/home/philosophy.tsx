@@ -18,7 +18,7 @@ export function Philosophy() {
         description="Not tools I've used — the ideas I reach for when the trade-offs get hard."
       />
 
-      <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+      <div className="divide-y divide-overlay/[0.06] border-y border-overlay/[0.06]">
         {principles.map((p, i) => {
           const isOpen = open === i;
           return (

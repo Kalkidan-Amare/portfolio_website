@@ -3,8 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* Dark-first: these are the primary (dark) values */
+  :root,
+  .dark {
+    /* Dark-first: these are the primary (dark) values. `.dark` also keeps code
+       surfaces dark inside the light theme. */
     --background: 224 32% 4%; /* near-black, faint blue undertone */
     --foreground: 210 20% 96%;
 
@@ -26,6 +28,11 @@
 
     --purple: 265 84% 68%; /* secondary accent */
 
+    --overlay: 0 0% 100%; /* hairlines and tints over the background */
+    --success: 158 64% 52%;
+    --warning: 43 96% 56%;
+    --danger: 0 91% 71%;
+
     --radius: 0.85rem;
   }
 
@@ -45,6 +52,10 @@
     --accent: 217 91% 52%;
     --accent-foreground: 210 40% 98%;
     --purple: 265 74% 56%;
+    --overlay: 224 40% 14%;
+    --success: 161 94% 24%;
+    --warning: 26 90% 34%;
+    --danger: 0 72% 46%;
   }
 
   * {
@@ -107,12 +118,12 @@
 
   /* Glass surface */
   .glass {
-    @apply border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl;
+    @apply border border-overlay/[0.06] bg-overlay/[0.02] backdrop-blur-xl;
   }
 
   /* Hairline separators */
   .hairline {
-    @apply border-white/[0.06];
+    @apply border-overlay/[0.06];
   }
 }
 

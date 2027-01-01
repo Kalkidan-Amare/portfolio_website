@@ -180,9 +180,9 @@ export function Terminal() {
             exit={{ scale: 0.96, y: 12, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[26rem] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0b0d12] shadow-2xl"
+            className="dark flex h-[26rem] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-overlay/[0.1] bg-[#0b0d12] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
+            <div className="flex items-center justify-between border-b border-overlay/[0.06] px-4 py-2.5">
               <div className="flex items-center gap-1.5">
                 <span className="h-3 w-3 rounded-full bg-red-500/70" />
                 <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
@@ -221,7 +221,7 @@ export function Terminal() {
               <div ref={endRef} />
             </div>
 
-            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-white/[0.06] px-4 py-3">
+            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-overlay/[0.06] px-4 py-3">
               <span className="font-mono text-sm text-primary">❯</span>
               <input
                 ref={inputRef}

@@ -13,11 +13,11 @@ const buttonVariants = cva(
         primary:
           "bg-primary text-primary-foreground shadow-[0_1px_0_0_hsl(0_0%_100%/0.15)_inset,0_8px_24px_-8px_hsl(var(--primary)/0.7)] hover:brightness-110 active:brightness-95",
         secondary:
-          "glass text-foreground hover:bg-white/[0.05] hover:border-white/[0.12]",
+          "glass text-foreground hover:bg-overlay/[0.05] hover:border-overlay/[0.12]",
         ghost:
-          "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]",
+          "text-muted-foreground hover:text-foreground hover:bg-overlay/[0.04]",
         outline:
-          "border border-border bg-transparent text-foreground hover:bg-white/[0.04] hover:border-white/[0.15]",
+          "border border-border bg-transparent text-foreground hover:bg-overlay/[0.04] hover:border-overlay/[0.15]",
       },
       size: {
         sm: "h-9 px-4",

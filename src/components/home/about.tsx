@@ -50,7 +50,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-white/[0.06] bg-surface/60 p-6">
+          <div className="rounded-2xl border border-overlay/[0.06] bg-surface/60 p-6">
             <p className="text-sm font-medium">I work across the whole lifecycle</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Not handed a spec — involved from the first question to the last
@@ -60,7 +60,7 @@ export function About() {
               {lifecycle.map((step, i) => (
                 <li key={step} className="flex items-center gap-4">
                   <div className="flex flex-col items-center">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-surface-raised font-mono text-xs text-primary">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-overlay/[0.08] bg-surface-raised font-mono text-xs text-primary">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {i < lifecycle.length - 1 && (

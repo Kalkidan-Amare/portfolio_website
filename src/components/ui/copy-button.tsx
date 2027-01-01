@@ -46,7 +46,7 @@ export function CopyButton({ value, className, label }: CopyButtonProps) {
               transition={{ duration: 0.15 }}
               className="absolute"
             >
-              <Check className="size-3.5 text-emerald-400" />
+              <Check className="size-3.5 text-success" />
             </motion.span>
           ) : (
             <motion.span
