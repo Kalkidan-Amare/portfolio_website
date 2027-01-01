@@ -39,8 +39,10 @@ TTL from how stale the data is *allowed* to be, not from a round number.
 ## Invalidate on write, don't try to update
 
 When the underlying data changes, **delete the key** rather than trying to write the new
-value into the cache. Deletion is idempotent and race-free; a write-through update
-invites a lost-update race between two concurrent writers.
+value into the cache. Deletion is idempotent, and it avoids the lost-update race that
+two concurrent writers create when each writes its own value. One small race remains: a
+slow reader can put the old value back just after the delete. That is one more reason to
+always set a TTL.
 
 ```python
 def update_user(user_id: str, changes: dict) -> None:

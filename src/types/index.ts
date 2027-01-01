@@ -33,7 +33,7 @@ export interface Experience {
   domain: string;
 }
 
-export type ProjectStatus = "production" | "research" | "active" | "archived";
+export type ProjectStatus = "production" | "research" | "active" | "completed";
 
 export interface Metric {
   label: string;
@@ -62,24 +62,24 @@ export interface CodeSnippet {
   code: string;
 }
 
-/** Full engineering-design-review content for a case study page. */
+/** Case study page content. Sections without content are not rendered. */
 export interface CaseStudy {
   overview: string;
-  constraints: string[];
-  requirements: string[];
-  systemDesign: string;
+  constraints?: string[];
+  requirements?: string[];
+  systemDesign?: string;
   /** Ordered flow of the request/data path, rendered as a diagram. */
-  flow: string[];
-  techChoices: TechChoice[];
-  engineeringDecisions: string[];
-  tradeoffs: Tradeoff[];
-  scalability: string;
-  security: string;
-  performance: string;
-  deployment: string;
-  lessons: string[];
-  futureWork: string[];
-  timeline: TimelineEntry[];
+  flow?: string[];
+  techChoices?: TechChoice[];
+  engineeringDecisions?: string[];
+  tradeoffs?: Tradeoff[];
+  scalability?: string;
+  security?: string;
+  performance?: string;
+  deployment?: string;
+  lessons?: string[];
+  futureWork?: string[];
+  timeline?: TimelineEntry[];
   snippet?: CodeSnippet;
 }
 
@@ -93,11 +93,9 @@ export interface Project {
   problem: string;
   solution: string;
   architecture: string[];
-  challenges: string;
   stack: string[];
   metrics?: Metric[];
   links?: { github?: string; demo?: string };
-  featured: boolean;
   caseStudy?: CaseStudy;
 }
 
@@ -141,11 +139,4 @@ export interface ArchitectureNode {
   label: string;
   layer: string;
   description: string;
-}
-
-export interface BlogTeaser {
-  title: string;
-  topic: string;
-  readingTime: string;
-  status: "planned" | "draft";
 }

@@ -12,20 +12,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { statusLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const statusStyles: Record<Project["status"], string> = {
   production: "border-success/25 bg-success/[0.08] text-success",
   research: "border-purple/30 bg-purple/[0.1] text-purple",
   active: "border-primary/25 bg-primary/[0.08] text-primary",
-  archived: "border-overlay/[0.1] bg-overlay/[0.03] text-muted-foreground",
-};
-
-const statusLabel: Record<Project["status"], string> = {
-  production: "In Production",
-  research: "Research",
-  active: "Active",
-  archived: "Archived",
+  completed: "border-overlay/[0.1] bg-overlay/[0.03] text-muted-foreground",
 };
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -36,7 +30,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {/* Architecture preview strip */}
           <div className="relative h-36 overflow-hidden border-b border-overlay/[0.06] bg-gradient-to-br from-surface-raised to-surface">
             <div className="absolute inset-0 grid-overlay opacity-40" />
-            <ArchPreview stack={project.stack} />
+            <CoverPreview project={project} />
             <span
               className={cn(
                 "absolute left-4 top-4 rounded-full border px-2.5 py-0.5 text-[0.7rem] font-medium",
@@ -122,7 +116,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div>
           <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Architecture
+            Key parts
           </h4>
           <ul className="space-y-1.5">
             {project.architecture.map((a) => (
@@ -133,8 +127,6 @@ export function ProjectCard({ project }: { project: Project }) {
             ))}
           </ul>
         </div>
-
-        <CaseSection title="Hardest part">{project.challenges}</CaseSection>
 
         <div className="flex flex-wrap gap-1.5 border-t border-overlay/[0.06] pt-4">
           {project.stack.map((t) => (
@@ -194,19 +186,24 @@ function CaseSection({
   );
 }
 
-/** Tiny abstract "architecture" motif built from the stack list. */
-function ArchPreview({ stack }: { stack: string[] }) {
+/** The project's own flow as a small diagram, or its domain when it has none. */
+function CoverPreview({ project }: { project: Project }) {
+  const flow = project.caseStudy?.flow;
+  const labels = flow ?? project.domain.split(" · ");
   return (
-    <div className="absolute inset-0 flex items-center justify-center gap-2 px-6 opacity-70">
-      {stack.slice(0, 4).map((_, i) => (
-        <div key={i} className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-overlay/[0.1] bg-surface-raised/80">
-            <span className="h-2 w-2 rounded-sm bg-primary/70" />
+    <div
+      aria-hidden
+      className="absolute inset-x-4 bottom-3 top-11 flex flex-wrap content-center items-center justify-center gap-x-1.5 gap-y-1.5"
+    >
+      {labels.map((label, i) => (
+        <span key={label} className="flex items-center gap-1.5">
+          <span className="whitespace-nowrap rounded-md border border-overlay/[0.1] bg-surface-raised/80 px-2 py-0.5 text-[0.68rem] text-muted-foreground">
+            {label}
           </span>
-          {i < Math.min(stack.length, 4) - 1 && (
-            <span className="h-px w-4 bg-gradient-to-r from-primary/50 to-purple/50" />
+          {flow && i < labels.length - 1 && (
+            <span className="h-px w-3 bg-gradient-to-r from-primary/60 to-purple/60" />
           )}
-        </div>
+        </span>
       ))}
     </div>
   );

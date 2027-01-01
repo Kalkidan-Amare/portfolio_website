@@ -31,16 +31,18 @@ export function About() {
             day on the architecture than a month unwinding a shortcut.
           </p>
           <p>
-            Most of my work lives in the backend — services, data models,
-            distributed workflows, and the caches and queues that keep them
-            fast. I care about correctness under failure, predictable latency,
-            and making production behavior observable instead of mysterious.
+            I&apos;m a full-stack engineer and most of my work lives in the
+            backend: services, data models, event-driven workflows, and the
+            caches and queues that keep them fast. I also build the React
+            interfaces on top, because a good API is easier to design when you
+            have to use it yourself.
           </p>
           <p>
-            The other thread is AI and research. Through applied research on
-            explainable and ethical AI for financial inclusion, I&apos;ve
-            learned to turn research questions into systems that can actually run
-            in production — auditable, reliable, and honest about their limits.
+            The other thread is AI and research. I wrote a paper on explainable
+            and ethical credit scoring for financial inclusion, and
+            at work I use AI agents to help modernize legacy software. In both,
+            the question I care about is the same: how do you know you can trust
+            the result?
           </p>
           <p>
             What ties it together is ownership. I like taking a product from a

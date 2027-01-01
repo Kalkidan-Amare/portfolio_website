@@ -29,7 +29,7 @@ export function Philosophy() {
                 aria-expanded={isOpen}
                 className="group flex w-full items-center gap-5 py-5 text-left"
               >
-                <span className="font-mono text-sm text-muted-foreground/70">
+                <span className="font-mono text-sm text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span

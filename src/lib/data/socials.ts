@@ -6,7 +6,7 @@ export const socials: SocialLink[] = [
   {
     label: "GitHub",
     href: site.github,
-    handle: "@kalkidan",
+    handle: "@Kalkidan-Amare",
     icon: Github,
   },
   {

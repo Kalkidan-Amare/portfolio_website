@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import type { Metric, TechChoice, TimelineEntry, Tradeoff } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -144,26 +144,5 @@ export function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-/** Emphasis callout — the "here's the key insight" block. */
-export function Callout({
-  label = "Key decision",
-  children,
-}: {
-  label?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex gap-4 rounded-xl border border-primary/20 bg-primary/[0.05] p-5">
-      <ArrowRight className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-          {label}
-        </p>
-        <p className="mt-1 leading-relaxed text-muted-foreground">{children}</p>
-      </div>
-    </div>
   );
 }

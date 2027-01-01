@@ -16,7 +16,7 @@ export function Blog() {
           className="mb-0"
           eyebrow="Writing"
           title="Notes on the systems I build."
-          description="Practical deep dives on distributed messaging, caching, architecture, and shipping AI to production."
+          description="Practical notes on messaging with Kafka, caching with Redis, and service boundaries."
         />
         <Link
           href="/blog"
@@ -34,7 +34,7 @@ export function Blog() {
               href={`/blog/${post.slug}`}
               className="group flex h-full flex-col rounded-2xl border border-overlay/[0.06] bg-surface/50 p-5 transition-colors hover:border-overlay/[0.12]"
             >
-              <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
                 <Badge>{post.category}</Badge>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 <span className="flex items-center gap-1">

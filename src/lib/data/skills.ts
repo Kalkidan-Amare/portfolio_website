@@ -1,11 +1,11 @@
 import {
   Boxes,
-  Cloud,
   Code2,
   Cpu,
   Database,
   GitBranch,
   Layers,
+  MonitorSmartphone,
   Network,
 } from "lucide-react";
 import type { SkillGroup } from "@/types";
@@ -15,13 +15,19 @@ export const skillGroups: SkillGroup[] = [
     category: "Languages",
     icon: Code2,
     blurb: "Strongly typed, systems-oriented, and pragmatic.",
-    skills: ["Java", "Go", "Python", "TypeScript", "JavaScript", "SQL"],
+    skills: ["Java", "Go", "Python", "TypeScript", "JavaScript", "C/C++", "SQL"],
   },
   {
     category: "Backend & Frameworks",
     icon: Layers,
     blurb: "Where most of the real engineering happens.",
-    skills: ["Spring Boot", "Gin", "Django", "FastAPI", "Node.js", "REST", "gRPC"],
+    skills: ["Spring Boot", "Node.js", "Express", "FastAPI", "Gin", "Django", "REST", "OpenAPI"],
+  },
+  {
+    category: "Frontend",
+    icon: MonitorSmartphone,
+    blurb: "Interfaces that make the backend useful.",
+    skills: ["React", "Next.js", "Redux Toolkit", "React Query", "Tailwind CSS"],
   },
   {
     category: "Distributed Systems",
@@ -33,25 +39,19 @@ export const skillGroups: SkillGroup[] = [
     category: "Data & Caching",
     icon: Database,
     blurb: "Modeling, indexing, and keeping the hot path fast.",
-    skills: ["PostgreSQL", "MongoDB", "Redis", "Query Optimization", "Schema Design"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Liquibase", "Query Optimization", "Schema Design"],
   },
   {
     category: "Infrastructure & DevOps",
     icon: GitBranch,
     blurb: "Automated, reproducible, observable.",
-    skills: ["Docker", "Kubernetes", "GitHub Actions", "CI/CD", "NGINX", "Linux"],
-  },
-  {
-    category: "Cloud & Deployment",
-    icon: Cloud,
-    blurb: "Shipping to production and keeping it healthy.",
-    skills: ["Cloud Deployment", "Vercel", "Containerized Environments", "Monitoring"],
+    skills: ["Docker", "GitHub Actions", "CI/CD", "NGINX", "Linux", "Vercel"],
   },
   {
     category: "AI & Research",
     icon: Cpu,
-    blurb: "Turning research into production-ready systems.",
-    skills: ["LLMs", "RAG", "Explainable AI", "Ethical AI", "Applied Research"],
+    blurb: "Turning research into working software.",
+    skills: ["LLMs", "RAG", "AI Agents", "Embeddings & Vector Search", "Explainable AI", "Ethical AI", "Applied Research"],
   },
   {
     category: "Architecture & Design",

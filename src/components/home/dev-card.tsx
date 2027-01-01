@@ -6,8 +6,8 @@ import { site } from "@/lib/data/site";
 
 const rows = [
   { label: "Location", value: "Addis Ababa, ET", icon: MapPin },
-  { label: "Focus", value: "Backend · Distributed Systems", icon: Activity },
-  { label: "Status", value: "Open to work & research", icon: Radio },
+  { label: "Focus", value: "Backend-heavy full-stack", icon: Activity },
+  { label: "Status", value: "Building & researching", icon: Radio },
 ];
 
 /** Premium "developer card" — a system-status panel, not a headshot circle. */
@@ -26,7 +26,7 @@ export function DevCard() {
             <div className="min-w-0">
               <p className="truncate text-lg font-semibold">{site.name}</p>
               <p className="truncate text-sm text-muted-foreground">
-                Software Engineer
+                Full-Stack Software Engineer
               </p>
             </div>
           </div>
@@ -41,14 +41,14 @@ export function DevCard() {
             ))}
           </dl>
 
-          {/* Availability pill */}
+          {/* Status pill */}
           <div className="mt-6 flex items-center gap-2 rounded-lg border border-success/20 bg-success/[0.06] px-3 py-2">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-success" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             </span>
             <span className="text-xs font-medium text-success">
-              Available for new opportunities
+              Always up for a good problem
             </span>
           </div>
 

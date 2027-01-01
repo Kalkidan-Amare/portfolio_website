@@ -10,7 +10,7 @@ export function PostCard({ post }: { post: PostMeta }) {
       href={`/blog/${post.slug}`}
       className="group flex flex-col rounded-2xl border border-overlay/[0.07] bg-surface/50 p-6 transition-all duration-300 hover:border-overlay/[0.14] hover:bg-surface-raised/60"
     >
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
         <Badge className="border-primary/20 bg-primary/[0.08] text-primary">
           {post.category}
         </Badge>

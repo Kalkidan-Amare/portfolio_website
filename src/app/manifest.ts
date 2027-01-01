@@ -3,7 +3,7 @@ import { site } from "@/lib/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — Software Engineer`,
+    name: `${site.name} — Full-Stack Software Engineer`,
     short_name: site.name,
     description: site.description,
     start_url: "/",

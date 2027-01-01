@@ -1,7 +1,7 @@
 import {
+  AppWindow,
   Cpu,
   Database,
-  GaugeCircle,
   Layers,
   Network,
   ServerCog,
@@ -15,9 +15,16 @@ export const capabilities: Capability[] = [
   {
     title: "Backend Engineering",
     icon: ServerCog,
-    description: "Services that stay correct and fast under real load.",
+    description: "Services that stay correct when things go wrong.",
     detail:
       "I design services around clear boundaries, idempotent operations, and predictable failure modes — then make them observable so production behavior is never a guess.",
+  },
+  {
+    title: "Full-Stack Product Work",
+    icon: AppWindow,
+    description: "From the database to the screen people use.",
+    detail:
+      "I work on the API and the web app that uses it, so a feature is designed once, end to end: data model, endpoint, state handling and interface.",
   },
   {
     title: "System Architecture",
@@ -34,25 +41,18 @@ export const capabilities: Capability[] = [
       "Kafka-based pipelines, message-driven workflows, and careful handling of ordering, retries, and idempotency so the system degrades gracefully instead of breaking.",
   },
   {
-    title: "Databases & Caching",
+    title: "Data & Performance",
     icon: Database,
-    description: "Model it right, index it well, cache the hot path.",
+    description: "Model it right, index it well, measure before optimizing.",
     detail:
-      "Schema design for the access patterns that matter, query optimization backed by measurement, and Redis caching to take pressure off the database without introducing staleness bugs.",
-  },
-  {
-    title: "Performance Optimization",
-    icon: GaugeCircle,
-    description: "Measure before optimizing — then optimize what matters.",
-    detail:
-      "I profile before touching anything. Most wins come from the data path: fewer round trips, better indexes, smarter caching, and cutting work the system never needed to do.",
+      "Schema design for the access patterns that matter, and optimization that starts with a measurement. Most wins come from the data path: fewer round trips, better indexes, and Redis caching that doesn't introduce staleness bugs.",
   },
   {
     title: "AI Systems",
     icon: Cpu,
-    description: "Research turned into production-ready products.",
+    description: "Models behind clean APIs, with checks around them.",
     detail:
-      "Serving models behind clean APIs, explainability layers for high-stakes decisions, and RAG pipelines — engineered for reliability and auditability, not just demos.",
+      "Retrieval and ranking pipelines, LLM-based assessment, and multi-agent workflows with automated quality gates, because AI output needs to be checked like any other code.",
   },
   {
     title: "Security by Default",
@@ -66,6 +66,6 @@ export const capabilities: Capability[] = [
     icon: Users,
     description: "Ship with teams; mentor the next engineers.",
     detail:
-      "I've worked inside 16-engineer agile teams and mentored newer developers — translating requirements into architecture and keeping delivery healthy.",
+      "I've led teams of four to eight, worked in a 16-engineer agile team, and mentored 37 students in algorithms and problem solving.",
   },
 ];

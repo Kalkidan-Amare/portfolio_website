@@ -27,7 +27,7 @@ export default function Error({
         if it persists, it&apos;s on me to fix.
       </p>
       {error.digest && (
-        <p className="mt-2 font-mono text-xs text-muted-foreground/60">
+        <p className="mt-2 font-mono text-xs text-muted-foreground">
           ref: {error.digest}
         </p>
       )}

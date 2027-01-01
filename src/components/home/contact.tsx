@@ -14,13 +14,11 @@ export function Contact() {
             Contact
           </span>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem] md:leading-[1.05]">
-            Let&apos;s build something that scales.
+            Let&apos;s build something good.
           </h2>
           <p className="mt-5 max-w-md text-pretty leading-relaxed text-muted-foreground md:text-lg">
-            I work with founders, startups, research groups, and engineering
-            teams to turn ideas into production-ready systems. Whether it&apos;s
-            an architecture, a backend, or a research collaboration — I&apos;d
-            like to hear about it.
+            Have a product to build, a system that needs care, or a research
+            idea to test? Tell me about it. I read every message.
           </p>
 
           <div className="mt-8 space-y-1">

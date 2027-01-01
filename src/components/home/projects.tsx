@@ -12,8 +12,8 @@ export function Projects() {
         <SectionHeading
           className="mb-0"
           eyebrow="Selected Work"
-          title="Systems I've designed and shipped."
-          description="Each card opens a case study: the problem, the architecture, the hardest engineering decisions, and the results."
+          title="Things I've built."
+          description="Current work, past roles, research and team projects. Each card opens a short case study: the problem, the solution and the key parts."
         />
       </div>
 
@@ -29,7 +29,7 @@ export function Projects() {
         href="/work"
         className="group mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-primary"
       >
-        Read the full engineering case studies
+        See all case studies
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
     </Section>

@@ -72,7 +72,7 @@ export function Terminal() {
       case "whoami":
         print(
           site.name,
-          "Software Engineer · Backend & Distributed Systems",
+          site.role,
           "Researcher — Explainable & Ethical AI",
           `${site.location}`
         );
@@ -112,17 +112,18 @@ export function Terminal() {
         break;
       case "stack":
         print(
-          "Languages    Java · Go · Python · TypeScript",
-          "Backend      Spring Boot · Gin · FastAPI",
+          "Languages    TypeScript · Java · Python · Go",
+          "Backend      Node.js · Express · Spring Boot · FastAPI · Gin",
+          "Frontend     React · Next.js",
           "Systems      Kafka · Redis · PostgreSQL",
-          "Infra        Docker · Kubernetes · CI/CD"
+          "Infra        Docker · Linux · CI/CD"
         );
         break;
       case "kafka":
         print(
           "→ producer  ──▶  [ topic ]  ──▶  consumer",
           "at-least-once · ordered per partition · idempotent consumers",
-          "(the backbone of every resilient pipeline I build)"
+          "(my favorite way to let services talk)"
         );
         break;
       case "docker":
@@ -134,7 +135,7 @@ export function Terminal() {
       case "architecture":
         print(
           "client → gateway → services → kafka → redis → postgres",
-          "                      ↳ observability · ci/cd · k8s"
+          "                      ↳ observability · ci/cd · docker"
         );
         break;
       case "sudo":

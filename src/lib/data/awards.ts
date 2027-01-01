@@ -1,57 +1,42 @@
-import type { Award, BlogTeaser } from "@/types";
+import type { Award } from "@/types";
 
 export const awards: Award[] = [
   {
-    title: "AI Research Contributor",
-    org: "UNESCO LSUE",
-    year: "2023",
+    title: "MSc Software Engineering",
+    org: "Addis Ababa Science and Technology University",
+    year: "2024 — 2027",
     detail:
-      "Selected to contribute to applied AI research on explainability and financial inclusion, with international academic collaboration.",
-  },
-  {
-    title: "Competitive Selection & Mentorship",
-    org: "A2SV — Africa to Silicon Valley",
-    year: "2022",
-    detail:
-      "Admitted to a highly selective engineering program; progressed from mentee to mentoring newer cohorts after solving 1000+ problems.",
-  },
-  {
-    title: "MSc Software Engineering (in progress)",
-    org: "Addis Ababa Science & Technology University",
-    year: "2024",
-    detail: "Graduate study in software engineering — CGPA 3.78.",
+      "CGPA 3.78 / 4.0. Awarded a fast-track scholarship to study for the master's alongside the bachelor's. Finalizing the thesis.",
   },
   {
     title: "BSc Software Engineering",
-    org: "Addis Ababa Science & Technology University",
-    year: "2023",
-    detail: "Undergraduate degree with a foundation in systems, algorithms, and software design.",
-  },
-];
-
-export const blogTeasers: BlogTeaser[] = [
-  {
-    title: "Kafka in Practice: Ordering, Retries, and Idempotency",
-    topic: "Distributed Systems",
-    readingTime: "12 min",
-    status: "planned",
+    org: "Addis Ababa Science and Technology University",
+    year: "2022 — 2026",
+    detail:
+      "CGPA 3.69 / 4.0, with courses in distributed systems, databases, operating systems, security and AI/ML.",
   },
   {
-    title: "Caching Without the Bugs: A Redis Playbook",
-    topic: "Performance",
-    readingTime: "9 min",
-    status: "planned",
+    title: "AI Mastery, Distinction Graduate",
+    org: "12-week project-based program",
+    year: "2026",
+    detail: "Hands-on training in machine learning, AI, data engineering and financial analysis.",
   },
   {
-    title: "Designing Microservice Boundaries That Don't Leak",
-    topic: "Architecture",
-    readingTime: "11 min",
-    status: "planned",
+    title: "Digital Innovation Bootcamp",
+    org: "Handong UNESCO UNITWIN",
+    year: "2025",
+    detail: "AI and machine learning bootcamp.",
   },
   {
-    title: "Explainable AI in Production, Not Just Notebooks",
-    topic: "AI Systems",
-    readingTime: "14 min",
-    status: "planned",
+    title: "Generative AI Hackathon, Quarter-finalist",
+    org: "1,100+ African university teams",
+    year: "2024",
+    detail: "Reached the quarter-finals among more than 1,100 university teams.",
+  },
+  {
+    title: "Mentor and Communication Lead",
+    org: "Google Developer Student Clubs",
+    year: "2023 — 2025",
+    detail: "Mentored, led communication and raised funds for coding workshops that reached 300+ students.",
   },
 ];

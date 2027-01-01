@@ -2,25 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/data/projects";
+import { statusLabel } from "@/lib/format";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { Reveal } from "@/components/animations/reveal";
 import { Stagger, StaggerItem } from "@/components/animations/stagger";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { site } from "@/lib/data/site";
+import { breadcrumbJsonLd, defaultOgImage } from "@/lib/seo";
+
+const title = "Work — Engineering Case Studies";
+const description =
+  "Case studies by Kalkidan Amare: payments, legacy modernization, applied AI, fintech and ERP systems, with the problem, the design and the parts that matter.";
 
 export const metadata: Metadata = {
-  title: "Work — Engineering Case Studies",
-  description:
-    "In-depth engineering case studies: architecture, system design, trade-offs, scalability, and lessons from production systems by Kalkidan Amare.",
+  title,
+  description,
   alternates: { canonical: "/work" },
-};
-
-const statusLabel: Record<string, string> = {
-  production: "In Production",
-  research: "Research",
-  active: "Active",
-  archived: "Archived",
+  openGraph: {
+    type: "website",
+    url: "/work",
+    siteName: site.name,
+    title,
+    description,
+    images: [defaultOgImage],
+  },
 };
 
 export default function WorkPage() {
@@ -40,12 +46,11 @@ export default function WorkPage() {
           Case Studies
         </span>
         <h1 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-          Systems designed, built, and shipped.
+          Work I can walk you through.
         </h1>
         <p className="mt-5 max-w-xl text-pretty leading-relaxed text-muted-foreground md:text-lg">
-          Each of these reads like an engineering design review — the problem,
-          the constraints, the architecture, the trade-offs I made, and what I
-          learned shipping it.
+          Current work, past roles, research and team projects. Each page covers
+          the problem, the solution and how the pieces fit together.
         </p>
       </Reveal>
 

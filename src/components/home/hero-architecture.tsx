@@ -33,7 +33,7 @@ export function HeroArchitecture() {
   return (
     <svg
       aria-hidden
-      className="absolute inset-0 h-full w-full opacity-[0.5]"
+      className="absolute inset-0 hidden h-full w-full opacity-50 [mask-image:linear-gradient(to_right,transparent_45%,black_65%)] lg:block"
       viewBox="0 0 100 80"
       preserveAspectRatio="xMidYMid slice"
     >

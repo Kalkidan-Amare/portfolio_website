@@ -9,7 +9,7 @@ function resolveSiteUrl() {
   if (explicit) return explicit.replace(/\/+$/, "");
   const vercelHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelHost) return `https://${vercelHost}`;
-  return "https://portfolio-website-nine-green-50.vercel.app";
+  return "https://kalkidan-amare.vercel.app";
 }
 
 export const site = {
@@ -24,7 +24,6 @@ export const site = {
   tagline: "Building scalable software systems from idea to production.",
   description:
     "Kalkidan Amare is a backend-heavy full-stack software engineer building backend services, web applications and applied AI, from architecture and implementation to deployment and research.",
-  availability: "Open to conversations and research collaboration",
   github: "https://github.com/Kalkidan-Amare",
   linkedin: "https://www.linkedin.com/in/kalkidan-amare",
   resume: "/resume.pdf",

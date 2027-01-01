@@ -57,6 +57,7 @@ export default function RootLayout({
               classNames: {
                 toast:
                   "!bg-surface-raised !border-overlay/[0.08] !text-foreground",
+                description: "!text-muted-foreground",
               },
             }}
           />

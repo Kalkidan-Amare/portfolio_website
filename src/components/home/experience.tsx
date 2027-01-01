@@ -15,15 +15,15 @@ export function Experience() {
     <Section id="experience">
       <SectionHeading
         eyebrow="Experience"
-        title="Where I've built real systems."
-        description="Fintech, enterprise, product, and research — each one shipped to real users, teams, or academic collaboration."
+        title="Where I've worked."
+        description="Accounting and rural fintech, enterprise systems, product backends, and teaching."
       />
 
       <ol className="relative">
         {/* Vertical spine */}
         <span
           aria-hidden
-          className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-primary/40 via-overlay/[0.08] to-transparent md:left-[calc(9rem+7px)]"
+          className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-primary/40 via-overlay/[0.08] to-transparent md:left-[calc(10rem+7px)]"
         />
 
         {experiences.map((exp, i) => {
@@ -32,14 +32,14 @@ export function Experience() {
             <li key={exp.company} className="relative pb-4">
               <div className="flex flex-col gap-2 md:flex-row md:gap-8">
                 {/* Period (desktop rail) */}
-                <div className="hidden w-36 shrink-0 pt-4 text-right md:block">
+                <div className="hidden w-40 shrink-0 whitespace-nowrap pr-3 pt-4 text-right md:block">
                   <span className="text-sm font-medium text-muted-foreground">
                     {exp.period}
                   </span>
                 </div>
 
                 {/* Dot */}
-                <span className="absolute left-0 top-6 z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-primary/40 bg-background md:left-[9rem]">
+                <span className="absolute left-0 top-6 z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-primary/40 bg-background md:left-[10rem]">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 </span>
 

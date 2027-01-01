@@ -1,8 +1,7 @@
 # Engineering Blueprint — Kalkidan Amare Portfolio
 
-> **Status:** Design phase (Prompt 1 of 3). No implementation code yet.
+> **Status:** Original design document, kept for its rationale. The site is built; the content in `src/lib/data` is current, this file is not.
 > **Positioning:** Backend / distributed-systems / AI-research engineer. Emphasis weighting **70% backend · 20% AI+research · 10% frontend.**
-> **Bar:** Should read like the personal site of a future Staff Engineer or technical founder — Apple/Linear/Stripe/Anthropic/Vercel calibre, not a template.
 
 ---
 
@@ -305,4 +304,3 @@ ContactForm (client, RHF + zodResolver)
 ## Still open (need input, not blocking Prompt 2 start)
 
 - **Resume:** need `resume.pdf` placed in `public/` and confirmation of the `Download Resume` source/link. Placeholder used until provided.
-- **Content:** real copy/data for experience (A2SV, Eskalate, Defense ERP, Kifiya, LSUE), project case studies, research, and metrics will be filled from provided material; realistic placeholders used where absent so layout is reviewable.

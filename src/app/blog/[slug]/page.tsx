@@ -12,7 +12,11 @@ import { TableOfContents } from "@/components/blog/table-of-contents";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { PostCard } from "@/components/blog/post-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { site } from "@/lib/data/site";
+import { articleJsonLd, breadcrumbJsonLd, defaultOgImage } from "@/lib/seo";
+
+/** Unknown slugs answer 404. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -32,8 +36,11 @@ export async function generateMetadata({
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
+      url: `/blog/${post.slug}`,
+      siteName: site.name,
       title: post.title,
       description: post.description,
+      images: [defaultOgImage],
       publishedTime: post.date,
       tags: post.tags,
     },

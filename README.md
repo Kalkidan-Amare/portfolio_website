@@ -1,6 +1,6 @@
 # Kalkidan Amare — Portfolio
 
-Premium personal portfolio for a backend / distributed-systems / AI-research engineer.
+Premium personal portfolio for a backend-heavy full-stack software engineer.
 Dark-first, minimal, and fast — built to communicate engineering maturity within seconds.
 
 > Design & architecture rationale lives in [`docs/ENGINEERING_PLAN.md`](docs/ENGINEERING_PLAN.md).

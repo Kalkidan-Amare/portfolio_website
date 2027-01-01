@@ -8,8 +8,8 @@ export function Awards() {
     <Section id="awards">
       <SectionHeading
         eyebrow="Recognition & Education"
-        title="Selections, research, and degrees."
-        description="The milestones behind the work — competitive selection, international research, and formal training in software engineering."
+        title="Degrees, awards, and community."
+        description="Formal training in software engineering, and the programs and communities around it."
       />
 
       <Stagger className="grid gap-4 md:grid-cols-2">
