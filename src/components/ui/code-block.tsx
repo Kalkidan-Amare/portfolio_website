@@ -22,16 +22,16 @@ export function CodeBlockView({
   return (
     <figure
       className={cn(
-        "overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d1117]",
+        "dark overflow-hidden rounded-xl border border-overlay/[0.08] bg-[#0d1117] text-foreground",
         className
       )}
     >
-      <figcaption className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
+      <figcaption className="flex items-center justify-between border-b border-overlay/[0.06] px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="flex gap-1.5" aria-hidden>
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.12]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.12]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.12]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-overlay/[0.12]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-overlay/[0.12]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-overlay/[0.12]" />
           </span>
           <span className="ml-2 font-mono text-xs text-muted-foreground">
             {title ?? language}

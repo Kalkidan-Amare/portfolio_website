@@ -56,7 +56,7 @@ export function Terminal() {
         print(
           "Available commands:",
           "  whoami        who is this",
-          "  resume        download résumé",
+          "  resume        how to get my resume",
           "  github        open GitHub",
           "  contact       jump to contact",
           "  work          open case studies",
@@ -72,19 +72,14 @@ export function Terminal() {
       case "whoami":
         print(
           site.name,
-          "Software Engineer · Backend & Distributed Systems",
+          site.role,
           "Researcher — Explainable & Ethical AI",
           `${site.location}`
         );
         break;
-      case "resume": {
-        print("Downloading résumé…");
-        const a = document.createElement("a");
-        a.href = site.resume;
-        a.download = "";
-        a.click();
+      case "resume":
+        print(`I share it on request. Write to ${site.email} or message me on LinkedIn.`);
         break;
-      }
       case "github":
         print("Opening GitHub…");
         window.open(site.github, "_blank");
@@ -112,17 +107,18 @@ export function Terminal() {
         break;
       case "stack":
         print(
-          "Languages    Java · Go · Python · TypeScript",
-          "Backend      Spring Boot · Gin · FastAPI",
+          "Languages    TypeScript · Java · Python · Go",
+          "Backend      Node.js · Express · Spring Boot · FastAPI · Gin",
+          "Frontend     React · Next.js",
           "Systems      Kafka · Redis · PostgreSQL",
-          "Infra        Docker · Kubernetes · CI/CD"
+          "Infra        Docker · Linux · CI/CD"
         );
         break;
       case "kafka":
         print(
           "→ producer  ──▶  [ topic ]  ──▶  consumer",
           "at-least-once · ordered per partition · idempotent consumers",
-          "(the backbone of every resilient pipeline I build)"
+          "(my favorite way to let services talk)"
         );
         break;
       case "docker":
@@ -134,14 +130,14 @@ export function Terminal() {
       case "architecture":
         print(
           "client → gateway → services → kafka → redis → postgres",
-          "                      ↳ observability · ci/cd · k8s"
+          "                      ↳ observability · ci/cd · docker"
         );
         break;
       case "sudo":
         print("Nice try. You already have root here. 🙂");
         break;
       case "ls":
-        print("work/   blog/   research/   about/   contact/   resume.pdf");
+        print("work/   blog/   research/   about/   contact/");
         break;
       case "clear":
         setLines([]);
@@ -180,9 +176,9 @@ export function Terminal() {
             exit={{ scale: 0.96, y: 12, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[26rem] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0b0d12] shadow-2xl"
+            className="dark flex h-[26rem] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-overlay/[0.1] bg-[#0b0d12] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
+            <div className="flex items-center justify-between border-b border-overlay/[0.06] px-4 py-2.5">
               <div className="flex items-center gap-1.5">
                 <span className="h-3 w-3 rounded-full bg-red-500/70" />
                 <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
@@ -221,7 +217,7 @@ export function Terminal() {
               <div ref={endRef} />
             </div>
 
-            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-white/[0.06] px-4 py-3">
+            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-overlay/[0.06] px-4 py-3">
               <span className="font-mono text-sm text-primary">❯</span>
               <input
                 ref={inputRef}

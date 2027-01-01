@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-surface-raised",
+        "relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-overlay/[0.08] bg-surface-raised",
         className
       )}
       aria-hidden

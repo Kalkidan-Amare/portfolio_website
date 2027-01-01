@@ -30,7 +30,7 @@ export function CopyButton({ value, className, label }: CopyButtonProps) {
       type="button"
       onClick={copy}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       aria-label={copied ? "Copied" : label ?? "Copy to clipboard"}
@@ -46,7 +46,7 @@ export function CopyButton({ value, className, label }: CopyButtonProps) {
               transition={{ duration: 0.15 }}
               className="absolute"
             >
-              <Check className="size-3.5 text-emerald-400" />
+              <Check className="size-3.5 text-success" />
             </motion.span>
           ) : (
             <motion.span

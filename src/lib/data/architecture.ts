@@ -53,10 +53,10 @@ export const architectureNodes: ArchitectureNode[] = [
   },
   {
     id: "containers",
-    label: "Docker + Kubernetes",
+    label: "Docker",
     layer: "Infrastructure",
     description:
-      "Reproducible environments and orchestrated, horizontally scalable workloads.",
+      "Reproducible environments. The same image runs on a laptop, in CI and in production.",
   },
   {
     id: "cicd",

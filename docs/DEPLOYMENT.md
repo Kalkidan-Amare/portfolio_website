@@ -23,7 +23,7 @@ Preview). Never commit real values; `.env.example` documents the names.
 | `RESEND_API_KEY` | ✅ | From resend.com/api-keys. Server-only. |
 | `CONTACT_TO_EMAIL` | ✅ | `kalkidanamareb@gmail.com` — receives submissions. |
 | `CONTACT_FROM_EMAIL` | ✅ | Verified Resend sender, e.g. `Portfolio <noreply@yourdomain.com>`. |
-| `NEXT_PUBLIC_SITE_URL` | ✅ | Canonical URL, e.g. `https://kalkidan.dev`. Drives SEO/OG/sitemap/RSS. |
+| `NEXT_PUBLIC_SITE_URL` | optional | Canonical URL, e.g. `https://kalkidan-amare.vercel.app`. Drives SEO/OG/sitemap/RSS. When unset, Vercel's production domain is used. |
 | `GITHUB_TOKEN` | optional | Lifts the GitHub API rate limit for the live repo strip. A read-only classic/fine-grained token with **no scopes** is enough for public data. Without it, unauthenticated calls (60/hr) are used and the section falls back gracefully. |
 
 ## 2. Resend configuration
@@ -46,10 +46,10 @@ rate limit (5/hour/IP), a honeypot field, and a submit-time trap. No extra confi
 
 ## 4. Domain setup
 
-1. **Vercel → Settings → Domains** → add your domain (e.g. `kalkidan.dev`).
+1. **Vercel → Settings → Domains** → add your domain (e.g. `kalkidan-amare.vercel.app`, free).
 2. Point DNS at Vercel (A/ALIAS or the provided CNAME).
 3. Set the apex + `www` and choose a primary; Vercel issues TLS automatically.
-4. Update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy so canonical
+4. If `NEXT_PUBLIC_SITE_URL` is set, update it to the final domain and redeploy so canonical
    URLs, OG tags, sitemap, and RSS all reference it.
 
 ## 5. Analytics
@@ -101,10 +101,8 @@ inline styles; add it deliberately and test motion + theme toggle afterward.
 - [ ] `/robots.txt`, `/sitemap.xml`, `/rss.xml`, `/opengraph-image` all 200.
 - [ ] Structured data validates (Google Rich Results Test) for Person, Breadcrumb, BlogPosting.
 - [ ] Lighthouse (mobile + desktop): Performance, Accessibility, Best Practices, SEO.
-- [ ] Real `public/resume.pdf` is in place (replace the placeholder).
 
 ## 10. Content to finalize before launch
 
-- Replace `public/resume.pdf` with the real résumé.
 - Confirm real values in `src/lib/data/site.ts`: phone, GitHub/LinkedIn handles.
 - Verify project GitHub links and the achievement metrics.

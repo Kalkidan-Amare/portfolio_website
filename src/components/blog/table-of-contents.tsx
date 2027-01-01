@@ -35,7 +35,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
         On this page
       </p>
-      <ul className="space-y-1 border-l border-white/[0.08]">
+      <ul className="space-y-1 border-l border-overlay/[0.08]">
         {items.map((item) => (
           <li key={item.id}>
             <a

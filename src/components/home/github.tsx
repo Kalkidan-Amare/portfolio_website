@@ -10,6 +10,7 @@ const languageColor: Record<string, string> = {
   Go: "#00ADD8",
   Python: "#3572A5",
   Java: "#b07219",
+  "Jupyter Notebook": "#DA5B0B",
   TypeScript: "#3178c6",
   JavaScript: "#f1e05a",
   Rust: "#dea584",
@@ -27,7 +28,7 @@ export async function GithubStrip() {
           className="mb-0"
           eyebrow="Open Source"
           title="Building in the open."
-          description="A live look at what I'm working on. Repositories, languages, and activity pulled from GitHub."
+          description="A selection of my public repositories."
         />
         <Button asChild variant="secondary" size="sm">
           <a href={site.github} target="_blank" rel="noopener noreferrer">
@@ -37,7 +38,7 @@ export async function GithubStrip() {
       </div>
 
       {!data.fallback && (
-        <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.04]">
+        <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-overlay/[0.06] bg-overlay/[0.04]">
           <Stat value={data.publicRepos} label="Public repositories" />
           <Stat value={data.totalStars} label="Total stars" />
           <Stat value={data.followers} label="Followers" />
@@ -46,15 +47,15 @@ export async function GithubStrip() {
 
       <Stagger className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {data.repos.map((repo) => (
-          <StaggerItem key={repo.name} className="h-full">
+          <StaggerItem key={repo.name} className="h-full min-w-0">
             <a
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-surface/50 p-5 transition-colors hover:border-white/[0.12]"
+              className="group flex h-full flex-col rounded-2xl border border-overlay/[0.06] bg-surface/50 p-5 transition-colors hover:border-overlay/[0.12]"
             >
               <div className="flex items-center gap-2">
-                <GithubIcon className="size-4 text-muted-foreground" />
+                <GithubIcon className="size-4 shrink-0 text-muted-foreground" />
                 <span className="truncate font-mono text-sm font-medium transition-colors group-hover:text-primary">
                   {repo.name}
                 </span>
@@ -80,7 +81,7 @@ export async function GithubStrip() {
                 </span>
               </div>
               {!data.fallback && (
-                <p className="mt-2 text-[0.7rem] text-muted-foreground/70">
+                <p className="mt-2 text-[0.7rem] text-muted-foreground">
                   Updated {formatDate(repo.updatedAt)}
                 </p>
               )}

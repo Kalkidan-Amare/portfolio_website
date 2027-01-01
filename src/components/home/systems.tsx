@@ -41,7 +41,7 @@ export function Systems() {
                     "group relative flex items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-all duration-300",
                     isActive
                       ? "border-primary/40 bg-primary/[0.07]"
-                      : "border-white/[0.06] bg-surface/50 hover:border-white/[0.12]"
+                      : "border-overlay/[0.06] bg-surface/50 hover:border-overlay/[0.12]"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -60,7 +60,7 @@ export function Systems() {
                 {i < architectureNodes.length - 1 && (
                   <span
                     aria-hidden
-                    className="ml-[1.35rem] h-2 w-px bg-white/[0.08]"
+                    className="ml-[1.35rem] h-2 w-px bg-overlay/[0.08]"
                   />
                 )}
               </div>
@@ -75,7 +75,7 @@ export function Systems() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-2xl border border-white/[0.08] bg-surface/70 p-8"
+            className="rounded-2xl border border-overlay/[0.08] bg-surface/70 p-8"
           >
             <span className="eyebrow">
               <span className="h-px w-6 bg-primary/60" />

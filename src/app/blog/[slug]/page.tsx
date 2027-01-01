@@ -12,7 +12,11 @@ import { TableOfContents } from "@/components/blog/table-of-contents";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { PostCard } from "@/components/blog/post-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { site } from "@/lib/data/site";
+import { articleJsonLd, breadcrumbJsonLd, defaultOgImage } from "@/lib/seo";
+
+/** Unknown slugs answer 404. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -32,8 +36,11 @@ export async function generateMetadata({
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
+      url: `/blog/${post.slug}`,
+      siteName: site.name,
       title: post.title,
       description: post.description,
+      images: [defaultOgImage],
       publishedTime: post.date,
       tags: post.tags,
     },
@@ -88,7 +95,7 @@ export default async function BlogPostPage({
             <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
               {post.description}
             </p>
-            <div className="mt-6 flex items-center justify-between border-y border-white/[0.06] py-3">
+            <div className="mt-6 flex items-center justify-between border-y border-overlay/[0.06] py-3">
               <div className="flex flex-wrap gap-1.5">
                 {post.tags.map((t) => (
                   <Badge key={t}>{t}</Badge>
@@ -102,7 +109,7 @@ export default async function BlogPostPage({
             <MdxContent source={post.content} />
           </div>
 
-          <div className="mt-12 border-t border-white/[0.06] pt-8">
+          <div className="mt-12 border-t border-overlay/[0.06] pt-8">
             <Button asChild variant="ghost" size="sm">
               <Link href="/blog">
                 <ArrowLeft className="size-4" /> All posts
@@ -120,7 +127,7 @@ export default async function BlogPostPage({
       </div>
 
       {related.length > 0 && (
-        <section className="mt-16 border-t border-white/[0.06] pt-12">
+        <section className="mt-16 border-t border-overlay/[0.06] pt-12">
           <h2 className="mb-6 text-sm font-medium uppercase tracking-[0.16em] text-muted-foreground">
             Related reading
           </h2>

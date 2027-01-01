@@ -27,7 +27,7 @@ export function Field({ label, error, htmlFor, children }: FieldProps) {
         {label}
       </label>
       {error && (
-        <p className="mt-1.5 text-xs text-red-400" role="alert">
+        <p className="mt-1.5 text-xs text-danger" role="alert">
           {error}
         </p>
       )}
@@ -36,7 +36,7 @@ export function Field({ label, error, htmlFor, children }: FieldProps) {
 }
 
 const controlClasses =
-  "peer w-full rounded-xl border border-white/[0.08] bg-surface/60 px-4 pt-5 pb-2 text-sm text-foreground outline-none transition-colors placeholder:text-transparent focus:border-primary/50 focus:bg-surface-raised/60 focus-visible:ring-2 focus-visible:ring-primary/30";
+  "peer w-full rounded-xl border border-overlay/[0.08] bg-surface/60 px-4 pt-5 pb-2 text-sm text-foreground outline-none transition-colors placeholder:text-transparent focus:border-primary/50 focus:bg-surface-raised/60 focus-visible:ring-2 focus-visible:ring-primary/30";
 
 export const Input = React.forwardRef<
   HTMLInputElement,

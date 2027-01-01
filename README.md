@@ -1,6 +1,6 @@
 # Kalkidan Amare — Portfolio
 
-Premium personal portfolio for a backend / distributed-systems / AI-research engineer.
+Premium personal portfolio for a backend-heavy full-stack software engineer.
 Dark-first, minimal, and fast — built to communicate engineering maturity within seconds.
 
 > Design & architecture rationale lives in [`docs/ENGINEERING_PLAN.md`](docs/ENGINEERING_PLAN.md).
@@ -44,7 +44,7 @@ server-only — never prefix contact secrets with `NEXT_PUBLIC_`.
 | `RESEND_API_KEY` | yes | Resend API key for the contact form |
 | `CONTACT_TO_EMAIL` | yes | Inbox that receives messages (`kalkidanamareb@gmail.com`) |
 | `CONTACT_FROM_EMAIL` | yes | Verified Resend sender, e.g. `Portfolio <onboarding@resend.dev>` |
-| `NEXT_PUBLIC_SITE_URL` | yes | Canonical site URL (SEO, OG, sitemap) |
+| `NEXT_PUBLIC_SITE_URL` | optional | Canonical site URL (SEO, OG, sitemap). Defaults to the Vercel production domain |
 
 The contact form degrades gracefully: with no email config it returns a clean
 "temporarily unavailable" message instead of erroring.

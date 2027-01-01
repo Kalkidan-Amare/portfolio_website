@@ -6,7 +6,7 @@ import { Stagger, StaggerItem } from "@/components/animations/stagger";
 export function SocialProof() {
   return (
     <div className="relative mx-auto w-full max-w-content px-6 pb-8">
-      <Stagger className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.04] md:grid-cols-3 lg:grid-cols-5">
+      <Stagger className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-overlay/[0.06] bg-overlay/[0.04] md:grid-cols-4">
         {stats.map((s) => (
           <StaggerItem
             key={s.label}

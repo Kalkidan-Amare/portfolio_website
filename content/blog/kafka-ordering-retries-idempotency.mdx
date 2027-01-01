@@ -50,23 +50,30 @@ five times. The cheapest implementation is a dedup key checked before doing the 
 ```go
 func (w *Worker) Handle(ctx context.Context, evt Event) error {
     // SetNX returns false if the key already exists.
-    fresh, err := w.redis.SetNX(ctx, "seen:"+evt.ID, 1, 24*time.Hour).Result()
+    key := "seen:" + evt.ID
+    fresh, err := w.redis.SetNX(ctx, key, 1, 24*time.Hour).Result()
     if err != nil {
         return err
     }
     if !fresh {
         return nil // already processed — ack and move on
     }
-    return w.process(ctx, evt)
+    if err := w.process(ctx, evt); err != nil {
+        // Release the key so the retry can run, even if ctx has timed out.
+        return errors.Join(err, w.redis.Del(context.WithoutCancel(ctx), key).Err())
+    }
+    return nil
 }
 ```
 
-Two details people miss:
+Three details people miss:
 
 - **Release the key on failure.** If `process` fails, delete the key so the retry can
   re-run. Otherwise a transient error becomes a permanently skipped message.
 - **Pick a TTL longer than your worst-case retry window.** Too short and a slow retry
   slips through as a duplicate.
+- **A crash skips the release.** If the process dies mid-work, the key stays. For work you
+  can't lose, write the dedup key in the same database transaction as the result.
 
 ## A checklist before you ship
 

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, Mail } from "lucide-react";
 import { site } from "@/lib/data/site";
-import { availabilityFor } from "@/lib/data/availability";
+import { focusAreas } from "@/lib/data/focus-areas";
 import { Button } from "@/components/ui/button";
 import { ResumeButton } from "@/components/ui/resume-button";
 import { Magnetic } from "@/components/animations/magnetic";
@@ -12,10 +12,9 @@ import { DevCard } from "./dev-card";
 import { LocalTime } from "./local-time";
 
 const roles = [
-  "Backend Engineer",
-  "Full-Stack Developer",
-  "Software Architect",
-  "AI Systems · Research",
+  "Full-Stack Software Engineer",
+  "Backend-Heavy",
+  "Applied AI · Research",
 ];
 
 const container = {
@@ -42,17 +41,17 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-content items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
         <motion.div variants={container} initial="hidden" animate="visible">
-          {/* Availability line */}
+          {/* Status line */}
           <motion.div
             variants={item}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-overlay/[0.08] bg-overlay/[0.02] px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-emerald-400" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-success" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             </span>
-            Available for engineering roles & research
-            <span className="hidden text-muted-foreground/60 sm:inline">
+            Happy to talk about new ideas
+            <span className="hidden text-muted-foreground sm:inline">
               · {site.location} · <LocalTime /> local
             </span>
           </motion.div>
@@ -70,10 +69,10 @@ export function Hero() {
             variants={item}
             className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg"
           >
-            I&apos;m {site.firstName} — a software engineer focused on backend
-            and distributed systems. I design architectures, build resilient
-            services, optimize the hot paths, and turn research into
-            production-ready products across the whole lifecycle.
+            I&apos;m {site.firstName}, a full-stack software engineer with a
+            strong backend focus. I build APIs, payment and event-driven
+            services, and the web apps on top of them, and I bring AI into
+            real products with the checks it needs.
           </motion.p>
 
           {/* Role line */}
@@ -114,16 +113,16 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Available-for chips */}
+          {/* Focus-area chips */}
           <motion.div variants={item} className="mt-10">
-            <p className="mb-3 text-xs uppercase tracking-[0.18em] text-muted-foreground/70">
-              Available for
+            <p className="mb-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              Let&apos;s talk about
             </p>
             <div className="flex flex-wrap gap-2">
-              {availabilityFor.map((a) => (
+              {focusAreas.map((a) => (
                 <span
                   key={a}
-                  className="rounded-full border border-white/[0.07] bg-white/[0.02] px-3 py-1 text-xs text-muted-foreground"
+                  className="rounded-full border border-overlay/[0.07] bg-overlay/[0.02] px-3 py-1 text-xs text-muted-foreground"
                 >
                   {a}
                 </span>

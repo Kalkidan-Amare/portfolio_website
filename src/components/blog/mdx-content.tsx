@@ -48,12 +48,12 @@ const components: MDXComponents = {
     if (isBlock) return <code {...props} />;
     return (
       <code
-        className="rounded-md border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+        className="rounded-md border border-overlay/[0.08] bg-overlay/[0.04] px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
         {...props}
       />
     );
   },
-  hr: () => <hr className="my-10 border-white/[0.08]" />,
+  hr: () => <hr className="my-10 border-overlay/[0.08]" />,
 };
 
 const prettyCodeOptions = {

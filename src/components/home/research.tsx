@@ -11,7 +11,7 @@ export function Research() {
       <SectionHeading
         eyebrow="Research"
         title="Where engineering meets research."
-        description="Applied AI research through UNESCO LSUE — focused on making intelligent systems transparent, fair, and useful in the real world."
+        description="A paper on credit scoring that people can understand and question, and a master's thesis in its final stage."
       />
 
       <Reveal className="mb-10 flex flex-wrap gap-2">
@@ -26,12 +26,12 @@ export function Research() {
         ))}
       </Reveal>
 
-      <Stagger className="grid gap-5 md:grid-cols-3">
+      <Stagger className="grid gap-5 md:grid-cols-2">
         {research.map((item) => (
           <StaggerItem key={item.title} className="h-full">
-            <article className="flex h-full flex-col rounded-2xl border border-white/[0.06] bg-surface/60 p-6 transition-colors hover:border-white/[0.12]">
+            <article className="flex h-full flex-col rounded-2xl border border-overlay/[0.06] bg-surface/60 p-6 transition-colors hover:border-overlay/[0.12]">
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-surface-raised text-purple">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-overlay/[0.08] bg-surface-raised text-purple">
                   <FlaskConical className="size-5" />
                 </span>
                 <Badge className="border-purple/20 bg-purple/[0.08] text-purple">
@@ -47,7 +47,7 @@ export function Research() {
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {item.abstract}
               </p>
-              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-overlay/[0.06] pt-4">
                 {item.areas.map((a) => (
                   <Badge key={a}>{a}</Badge>
                 ))}
@@ -56,13 +56,6 @@ export function Research() {
           </StaggerItem>
         ))}
       </Stagger>
-
-      <Reveal delay={0.1}>
-        <p className="mt-8 text-sm text-muted-foreground">
-          Publications, thesis, and conference talks —{" "}
-          <span className="text-foreground">coming as the work matures.</span>
-        </p>
-      </Reveal>
     </Section>
   );
 }

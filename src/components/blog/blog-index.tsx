@@ -50,7 +50,7 @@ export function BlogIndex({
                 "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
                 active === tab
                   ? "border-primary/30 bg-primary/[0.1] text-primary"
-                  : "border-white/[0.07] text-muted-foreground hover:text-foreground"
+                  : "border-overlay/[0.07] text-muted-foreground hover:text-foreground"
               )}
             >
               {tab}
@@ -66,7 +66,7 @@ export function BlogIndex({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search posts…"
             aria-label="Search posts"
-            className="w-full rounded-full border border-white/[0.08] bg-surface/60 py-2 pl-9 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary/30"
+            className="w-full rounded-full border border-overlay/[0.08] bg-surface/60 py-2 pl-9 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary/30"
           />
         </div>
       </div>

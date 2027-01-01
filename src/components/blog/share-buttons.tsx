@@ -17,7 +17,7 @@ export function ShareButtons({ slug, title }: { slug: string; title: string }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on X / Twitter"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-overlay/[0.05] hover:text-foreground"
       >
         <Twitter className="size-4" />
       </a>
@@ -26,7 +26,7 @@ export function ShareButtons({ slug, title }: { slug: string; title: string }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on LinkedIn"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-overlay/[0.05] hover:text-foreground"
       >
         <Linkedin className="size-4" />
       </a>

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/data/site";
 
+/** Share image for pages that don't generate their own. */
+export const defaultOgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: site.name,
+};
+
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -10,14 +18,16 @@ export const defaultMetadata: Metadata = {
   description: site.description,
   keywords: [
     "Kalkidan Amare",
-    "Software Engineer",
+    "Full-Stack Software Engineer",
     "Backend Engineer",
     "Distributed Systems",
-    "Software Architect",
     "Microservices",
     "Kafka",
     "Spring Boot",
     "Go",
+    "TypeScript",
+    "Node.js",
+    "React",
     "AI Systems",
     "Explainable AI",
     "Addis Ababa",
@@ -32,13 +42,11 @@ export const defaultMetadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.role}`,
     description: site.description,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [defaultOgImage],
   },
+  // Title, description and image follow each page's Open Graph values.
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
-    description: site.description,
-    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -53,7 +61,7 @@ export function personJsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    jobTitle: "Software Engineer",
+    jobTitle: "Full-Stack Software Engineer",
     description: site.description,
     url: site.url,
     email: site.email,
@@ -67,6 +75,7 @@ export function personJsonLd() {
       name: "Addis Ababa Science and Technology University",
     },
     knowsAbout: [
+      "Full-Stack Development",
       "Backend Engineering",
       "Distributed Systems",
       "Software Architecture",
@@ -108,7 +117,7 @@ export function projectJsonLd(project: {
     url: `${site.url}/work/${project.slug}`,
     author: { "@type": "Person", name: site.name, url: site.url },
     keywords: project.stack.join(", "),
-    dateCreated: project.year,
+    dateCreated: project.year.slice(0, 4),
   };
 }
 

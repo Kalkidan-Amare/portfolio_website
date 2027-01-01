@@ -4,14 +4,25 @@ import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { Reveal } from "@/components/animations/reveal";
 import { BlogIndex } from "@/components/blog/blog-index";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOgImage } from "@/lib/seo";
 import { site } from "@/lib/data/site";
 
+const title = "Writing — Engineering Notes";
+const description =
+  "Notes on backend engineering by Kalkidan Amare: Kafka, Redis caching, and microservice boundaries.";
+
 export const metadata: Metadata = {
-  title: "Writing — Engineering Notes",
-  description:
-    "Deep dives on backend engineering, distributed systems, Kafka, caching, architecture, and AI in production by Kalkidan Amare.",
+  title,
+  description,
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/rss.xml" } },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    siteName: site.name,
+    title,
+    description,
+    images: [defaultOgImage],
+  },
 };
 
 export default function BlogPage() {
@@ -46,8 +57,8 @@ export default function BlogPage() {
           Engineering notes.
         </h1>
         <p className="mt-5 max-w-xl text-pretty leading-relaxed text-muted-foreground md:text-lg">
-          Practical writing on the systems I work with — distributed messaging,
-          caching, architecture, performance, and shipping AI to production.
+          Practical writing on backend systems: messaging with Kafka, caching with
+          Redis, and drawing service boundaries that hold.
         </p>
       </Reveal>
 

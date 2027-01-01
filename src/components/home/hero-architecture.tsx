@@ -33,15 +33,15 @@ export function HeroArchitecture() {
   return (
     <svg
       aria-hidden
-      className="absolute inset-0 h-full w-full opacity-[0.5]"
+      className="absolute inset-0 hidden h-full w-full opacity-50 [mask-image:linear-gradient(to_right,transparent_45%,black_65%)] lg:block"
       viewBox="0 0 100 80"
       preserveAspectRatio="xMidYMid slice"
     >
       <defs>
         <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="hsl(217 91% 60%)" stopOpacity="0" />
-          <stop offset="50%" stopColor="hsl(217 91% 60%)" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="hsl(265 84% 68%)" stopOpacity="0" />
+          <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+          <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="hsl(var(--purple))" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -55,13 +55,13 @@ export function HeroArchitecture() {
               y1={from.y}
               x2={to.x}
               y2={to.y}
-              stroke="hsl(220 16% 24%)"
+              stroke="hsl(var(--muted-foreground) / 0.35)"
               strokeWidth="0.2"
             />
             {!reducedMotion && (
               <motion.circle
                 r="0.6"
-                fill="hsl(217 91% 65%)"
+                fill="hsl(var(--primary))"
                 initial={{ cx: from.x, cy: from.y, opacity: 0 }}
                 animate={{
                   cx: [from.x, to.x],
@@ -82,8 +82,8 @@ export function HeroArchitecture() {
 
       {nodes.map((n, i) => (
         <g key={i}>
-          <circle cx={n.x} cy={n.y} r="1.4" fill="hsl(224 24% 10%)" stroke="hsl(220 16% 28%)" strokeWidth="0.2" />
-          <circle cx={n.x} cy={n.y} r="0.6" fill="hsl(217 91% 60%)" opacity="0.8" />
+          <circle cx={n.x} cy={n.y} r="1.4" fill="hsl(var(--surface-raised))" stroke="hsl(var(--muted-foreground) / 0.45)" strokeWidth="0.2" />
+          <circle cx={n.x} cy={n.y} r="0.6" fill="hsl(var(--primary))" opacity="0.8" />
         </g>
       ))}
     </svg>

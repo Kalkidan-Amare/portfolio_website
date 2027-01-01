@@ -31,16 +31,18 @@ export function About() {
             day on the architecture than a month unwinding a shortcut.
           </p>
           <p>
-            Most of my work lives in the backend — services, data models,
-            distributed workflows, and the caches and queues that keep them
-            fast. I care about correctness under failure, predictable latency,
-            and making production behavior observable instead of mysterious.
+            I&apos;m a full-stack engineer and most of my work lives in the
+            backend: services, data models, event-driven workflows, and the
+            caches and queues that keep them fast. I also build the React
+            interfaces on top, because a good API is easier to design when you
+            have to use it yourself.
           </p>
           <p>
-            The other thread is AI and research. Through applied research on
-            explainable and ethical AI for financial inclusion, I&apos;ve
-            learned to turn research questions into systems that can actually run
-            in production — auditable, reliable, and honest about their limits.
+            The other thread is AI and research. I wrote a paper on explainable
+            and ethical credit scoring for financial inclusion, and
+            at work I use AI agents to help modernize legacy software. In both,
+            the question I care about is the same: how do you know you can trust
+            the result?
           </p>
           <p>
             What ties it together is ownership. I like taking a product from a
@@ -50,7 +52,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-white/[0.06] bg-surface/60 p-6">
+          <div className="rounded-2xl border border-overlay/[0.06] bg-surface/60 p-6">
             <p className="text-sm font-medium">I work across the whole lifecycle</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Not handed a spec — involved from the first question to the last
@@ -60,7 +62,7 @@ export function About() {
               {lifecycle.map((step, i) => (
                 <li key={step} className="flex items-center gap-4">
                   <div className="flex flex-col items-center">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-surface-raised font-mono text-xs text-primary">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-overlay/[0.08] bg-surface-raised font-mono text-xs text-primary">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {i < lifecycle.length - 1 && (

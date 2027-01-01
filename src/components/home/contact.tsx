@@ -14,13 +14,12 @@ export function Contact() {
             Contact
           </span>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem] md:leading-[1.05]">
-            Let&apos;s build something that scales.
+            Let&apos;s build something good.
           </h2>
           <p className="mt-5 max-w-md text-pretty leading-relaxed text-muted-foreground md:text-lg">
-            I work with founders, startups, research groups, and engineering
-            teams to turn ideas into production-ready systems. Whether it&apos;s
-            an architecture, a backend, or a research collaboration — I&apos;d
-            like to hear about it.
+            Have a product to build, a system that needs care, or a research
+            idea to test? Tell me about it. I read every message, and I&apos;m happy
+            to share my resume if you ask.
           </p>
 
           <div className="mt-8 space-y-1">
@@ -30,9 +29,9 @@ export function Contact() {
                 href={s.href}
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.03]"
+                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-overlay/[0.03]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-surface-raised text-muted-foreground transition-colors group-hover:text-primary">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-overlay/[0.08] bg-surface-raised text-muted-foreground transition-colors group-hover:text-primary">
                   <s.icon className="size-[18px]" />
                 </span>
                 <span className="flex flex-col">
@@ -45,7 +44,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-white/[0.08] bg-surface/50 p-6 md:p-8">
+          <div className="rounded-2xl border border-overlay/[0.08] bg-surface/50 p-6 md:p-8">
             <ContactForm />
             <p className="mt-4 text-xs text-muted-foreground">
               Prefer email? Reach me directly at{" "}
