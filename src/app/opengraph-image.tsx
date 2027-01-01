@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/lib/data/site";
 
 export const runtime = "edge";
-export const alt = `${site.name} — Software Engineer`;
+export const alt = `${site.name} — Full-Stack Software Engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -53,17 +53,17 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            Building scalable software systems from idea to production.
+            {site.tagline}
           </div>
           <div style={{ fontSize: 28, color: "#8b93a7" }}>
-            Backend Engineer · Distributed Systems · AI & Research
+            Full-Stack Software Engineer · Backend-Heavy · Applied AI
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 12, fontSize: 22, color: "#6b7280" }}>
-          <span>Addis Ababa, Ethiopia</span>
+          <span>{site.location}</span>
           <span>·</span>
-          <span>kalkidan.dev</span>
+          <span>{new URL(site.url).host}</span>
         </div>
       </div>
     ),
