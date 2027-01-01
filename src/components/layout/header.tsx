@@ -58,8 +58,7 @@ export function Header() {
           <ResumeButton
             size="sm"
             variant="secondary"
-            label="Resume"
-            className="hidden md:inline-flex"
+            className="hidden xl:inline-flex"
           />
           <button
             type="button"
@@ -96,13 +95,13 @@ export function Header() {
                 </li>
               ))}
               <li>
-                <a
-                  href={site.resume}
-                  download
+                <Link
+                  href="/#contact"
+                  onClick={() => setOpen(false)}
                   className="mt-1 block rounded-xl bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
                 >
-                  Download Resume
-                </a>
+                  Ask for my resume
+                </Link>
               </li>
             </ul>
           </motion.nav>

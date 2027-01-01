@@ -84,7 +84,7 @@ portfolio/
 ├── types/                         # Shared domain types (Project, Research, Experience...)
 ├── constants/                     # nav items, command registry, animation timings
 ├── styles/                        # optional extra token files if globals grows
-├── public/                        # images, resume.pdf, og assets, fonts (if self-hosted)
+├── public/                        # images, og assets, fonts (if self-hosted)
 │
 ├── .env.example
 ├── next.config.ts
@@ -300,7 +300,3 @@ ContactForm (client, RHF + zodResolver)
 1. **Hero 3D card → CSS/Framer 3D transform first.** ✅ No Three.js unless the design later proves it needs true depth; revisit in Prompt 2 only if warranted.
 2. **Rate limiting → in-memory token bucket.** ✅ No Upstash for launch; `lib/rate-limit.ts` written so an Upstash adapter can drop in later without touching the route handler.
 3. **Blog → scaffold in Prompt 3 (empty but fully styled MDX pipeline).** ✅ Populate posts later.
-
-## Still open (need input, not blocking Prompt 2 start)
-
-- **Resume:** need `resume.pdf` placed in `public/` and confirmation of the `Download Resume` source/link. Placeholder used until provided.

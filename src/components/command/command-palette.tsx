@@ -7,7 +7,6 @@ import { Command } from "cmdk";
 import {
   ArrowRight,
   BookOpen,
-  Download,
   FileText,
   FlaskConical,
   Github,
@@ -96,16 +95,9 @@ export function CommandPalette({
 
         <Group heading="Actions">
           <Row
-            icon={Download}
-            label="Download résumé"
-            onSelect={() =>
-              run(() => {
-                const a = document.createElement("a");
-                a.href = site.resume;
-                a.download = "";
-                a.click();
-              })
-            }
+            icon={FileText}
+            label="Ask for my resume"
+            onSelect={() => run(() => router.push("/#contact"))}
           />
           <Row
             icon={Mail}

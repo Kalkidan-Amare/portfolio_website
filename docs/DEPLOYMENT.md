@@ -101,10 +101,8 @@ inline styles; add it deliberately and test motion + theme toggle afterward.
 - [ ] `/robots.txt`, `/sitemap.xml`, `/rss.xml`, `/opengraph-image` all 200.
 - [ ] Structured data validates (Google Rich Results Test) for Person, Breadcrumb, BlogPosting.
 - [ ] Lighthouse (mobile + desktop): Performance, Accessibility, Best Practices, SEO.
-- [ ] Real `public/resume.pdf` is in place (replace the placeholder).
 
 ## 10. Content to finalize before launch
 
-- Replace `public/resume.pdf` with the real résumé.
 - Confirm real values in `src/lib/data/site.ts`: phone, GitHub/LinkedIn handles.
 - Verify project GitHub links and the achievement metrics.

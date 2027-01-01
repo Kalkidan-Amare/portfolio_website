@@ -26,7 +26,6 @@ export const site = {
     "Kalkidan Amare is a backend-heavy full-stack software engineer building backend services, web applications and applied AI, from architecture and implementation to deployment and research.",
   github: "https://github.com/Kalkidan-Amare",
   linkedin: "https://www.linkedin.com/in/kalkidan-amare",
-  resume: "/resume.pdf",
 } as const;
 
 export const nav: NavItem[] = [

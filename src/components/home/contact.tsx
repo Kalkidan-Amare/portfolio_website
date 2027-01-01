@@ -18,7 +18,8 @@ export function Contact() {
           </h2>
           <p className="mt-5 max-w-md text-pretty leading-relaxed text-muted-foreground md:text-lg">
             Have a product to build, a system that needs care, or a research
-            idea to test? Tell me about it. I read every message.
+            idea to test? Tell me about it. I read every message, and I&apos;m happy
+            to share my resume if you ask.
           </p>
 
           <div className="mt-8 space-y-1">

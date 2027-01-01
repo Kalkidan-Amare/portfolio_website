@@ -56,7 +56,7 @@ export function Terminal() {
         print(
           "Available commands:",
           "  whoami        who is this",
-          "  resume        download résumé",
+          "  resume        how to get my resume",
           "  github        open GitHub",
           "  contact       jump to contact",
           "  work          open case studies",
@@ -77,14 +77,9 @@ export function Terminal() {
           `${site.location}`
         );
         break;
-      case "resume": {
-        print("Downloading résumé…");
-        const a = document.createElement("a");
-        a.href = site.resume;
-        a.download = "";
-        a.click();
+      case "resume":
+        print(`I share it on request. Write to ${site.email} or message me on LinkedIn.`);
         break;
-      }
       case "github":
         print("Opening GitHub…");
         window.open(site.github, "_blank");
@@ -142,7 +137,7 @@ export function Terminal() {
         print("Nice try. You already have root here. 🙂");
         break;
       case "ls":
-        print("work/   blog/   research/   about/   contact/   resume.pdf");
+        print("work/   blog/   research/   about/   contact/");
         break;
       case "clear":
         setLines([]);

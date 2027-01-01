@@ -12,11 +12,12 @@ export const experiences: Experience[] = [
     highlights: [
       "Build features and fixes across a TypeScript, Express and PostgreSQL API and a React web app.",
       "Rebuilding Stripe payment webhook handling around event storage, deduplication, retries and replay.",
+      "Built single sign-on for partner apps as an OpenID Connect provider, with OAuth 2.0, PKCE, multi-factor authentication, and Microsoft and Google sign-in.",
       "Lead the modernization of a legacy Java platform, using a multi-agent LLM workflow for planning, implementation and code review.",
       "Built automated quality gates for AI-written code with Python tooling, mutation testing and contract-first OpenAPI.",
       "Added consistent request validation across API resources, so bad input gets a clear answer.",
     ],
-    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Redis", "React", "Java"],
+    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Redis", "OpenID Connect", "React", "Java"],
   },
   {
     company: "Kifiya Financial Technology",
